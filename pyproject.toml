@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mailflagger_banking"
+version = "0.2.0"
+description = "A banking plugin for Mail Flagger"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11, <4"
+authors = [
+    { name = "Krzysztof Jurewicz", email = "krzysztof.jurewicz@gmail.com" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Plugins",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: English",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Communications :: Email :: Filters",
+]
+dependencies = [
+    "mailflagger>=0.2,<0.3",
+    "mt-940",
+]
+
+[project.entry-points."mailflagger.plugins.commands"]
+mt940 = "mailflagger.plugins.mt940"
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["mailflagger"]
+
+[tool.ruff.lint]
+select = ["E", "F", "C90"]
+ignore = ["E501"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10

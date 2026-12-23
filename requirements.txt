@@ -1,2 +1,0 @@
-mailflagger
-mt-940
